@@ -5,9 +5,50 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <link rel="icon" href="../art/frost-roll/ic-chain.webp" />
   <title>Frost Roll · Retro5</title>
-  <script type="module" crossorigin src="../assets/game-D8w87jVn.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/three-core-CHeMK1zi.js">
+  <link rel="preload" as="image" href="../art/frost-roll/cover.webp" />
+  <style>
+    html,body { margin:0; background:#5a5488; overscroll-behavior:none; touch-action:none }
+    * { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
+    #fr-loading { position:fixed; inset:0; z-index:100; opacity:.99; display:grid; place-items:center;
+      padding: max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+      background:linear-gradient(#aeb4dc,#5a5488); color:#2a2440; text-align:center; font:600 15px/1.4 'Segoe UI',system-ui,sans-serif }
+    #fr-loading[hidden],#fr-loading [hidden] { display:none }
+    #fr-loading, #fr-loading section { box-sizing:border-box }
+    #fr-loading section { border:3px solid; border-radius:26px; overflow:hidden; width:min(420px,100%);
+      background:linear-gradient(#fbfdff,#dcebfb); box-shadow:0 6px 0 #2a2440,0 26px 60px #1e183c66; padding-bottom:22px }
+    #fr-loading section::before { content:''; display:block; height:min(28vh,186px); border-bottom:3px solid;
+      background:#ccd9fb url(../art/frost-roll/cover.webp) center 45% / cover }
+    #fr-loading h1 { margin:14px auto 4px; font-size:36px; font-weight:900; letter-spacing:-.01em }
+    #fr-loading p { margin:0 14px; color:#55507a }
+    #fr-loading i { display:block; background:#bfdaef; height:7px; margin:16px auto 0; width:64%; border-radius:6px; overflow:hidden }
+    #fr-loading i::before { content:''; display:block; height:100%; width:40%; background:#2f7fc1; border-radius:6px; animation:frSlide 1s ease-in-out infinite alternate }
+    @keyframes frSlide { to { transform:translateX(150%) } }
+    #fr-loading button { margin:12px auto 0; padding:10px 22px; font:inherit; font-weight:800; color:inherit;
+      background:linear-gradient(#ffb25c,#ff8a3c); border:2px solid; border-radius:13px; box-shadow:0 3px 0; min-height:44px }
+    @media (max-height:460px) { #fr-loading section::before { height:19vh } }
+    @media (prefers-reduced-motion:reduce) { #fr-loading i::before { animation:none; width:100% } }
+  </style>
+  <script>
+    window.addEventListener('error', event => {
+      if (event.target instanceof HTMLScriptElement) {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelector('#fr-loading p').textContent = 'Could not load the game. Check your connection.';
+          document.querySelector('#fr-loading button').hidden = false;
+        });
+      }
+    }, true);
+  </script>
+  <script type="module" crossorigin src="../assets/game-DLuDhJci.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/three-core-Bp_HEAwL.js">
 </head>
 <body>
+  <div id="fr-loading" role="status" aria-live="polite">
+    <section>
+      <h1>Frost Roll</h1>
+      <p>Loading Snow Castle…</p>
+      <i></i>
+      <button type="button" hidden onclick="location.reload()">Try again</button>
+    </section>
+  </div>
 </body>
 </html>
